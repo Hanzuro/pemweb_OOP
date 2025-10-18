@@ -7,13 +7,13 @@ $mysqli = $koneksi->mysqli;
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = mysqli_real_escape_string($mysqli, $_POST['email'] ?? '');
+    $NIM = mysqli_real_escape_string($mysqli, $_POST['NIM'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if (empty($email) || empty($password)) {
-        $error = "Email and password cannot be empty.";
+    if (empty($NIM) || empty($password)) {
+        $error = "NIM and password cannot be empty.";
     } else {
-        $query = "SELECT NIM, nama, password, akses_CUD FROM pengurus_bem WHERE email = '$email'";
+        $query = "SELECT NIM, nama, password, akses_CUD FROM pengurus_bem WHERE NIM = '$NIM'";
         $result = mysqli_query($mysqli, $query);
         
         if (mysqli_num_rows($result) === 1) {
@@ -29,10 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit();
             } else {
                 
-                $error = "Invalid email or password.";
+                $error = "Invalid NIM or password.";
             }
         } else {
-            $error = "Invalid email or password.";
+            $error = "Invalid NIM or password.";
         }
     }
 }
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             color: #333;
         }
 
-        input[type="email"],
+        input[type="text"],
         input[type="password"] {
             width: 100%;
             padding: 12px;
@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="error"><?php echo $error; ?></div>
             <?php endif; ?>
             <form id="loginForm" method="POST" action="">
-                <input type="email" id="loginEmail" name="email" placeholder="Email" required>
+                <input type="text" id="loginNIM" name="NIM" placeholder="NIM" required>
                 <input type="password" id="loginPassword" name="password" placeholder="Password" required>
                 <button type="submit">Login</button>
             </form>
@@ -148,11 +148,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         document.getElementById('loginForm').addEventListener('submit', function(event) {
-            const email = document.getElementById('loginEmail').value.trim();
+            const NIM = document.getElementById('loginNIM').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
 
-            if (!email || !password) {
-                alert('Email and password cannot be empty.');
+            if (!NIM || !password) {
+                alert('NIM and password cannot be empty.');
                 event.preventDefault();
                 return;
             }
